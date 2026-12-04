@@ -9,6 +9,7 @@ Archivos cambiados:
 - cosas-que-hacer\primer-inicio.txt
 - renderer\epic.js
 - renderer\steam.js
+- assets\extraFiles\{todo lo del 7-zip}
 
 Archivos agregados:
 - UPDATE.txt
