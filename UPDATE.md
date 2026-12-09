@@ -27,7 +27,9 @@ Actualizado 7-zip
  7-zip              ^2604     →  ^2606
 
 ### Nuevo:
-Nuevo paquete NPM: get-appx-manifest ^0.2.3
+Nuevos paquete NPM:
+- get-appx-manifest ^0.2.3
+- sqlite-electron ^3.9.12
   
 
 ----------

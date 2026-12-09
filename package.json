@@ -98,11 +98,13 @@
     "get-appx-manifest": "^0.2.3",
     "get-installed-apps": "^1.1.1",
     "regedit": "^5.1.4",
+    "sqlite-electron": "^3.9.12",
     "steam-path": "^1.0.2",
     "systeminformation": "^5.33.32"
   },
   "allowScripts": {
     "electron-winstaller@5.4.0": true,
-    "github:devsnek/node-register-scheme#e7cc9a63a1f512565da44cb57316d9fb10750e17": true
+    "github:devsnek/node-register-scheme#e7cc9a63a1f512565da44cb57316d9fb10750e17": true,
+    "sqlite-electron@3.9.12": true
   }
 }

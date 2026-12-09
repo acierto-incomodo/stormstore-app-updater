@@ -10,6 +10,7 @@ Archivos cambiados:
 - renderer\epic.js
 - renderer\steam.js
 - assets\extraFiles\{todo lo del 7-zip}
+- npm-package-help\sqlite-electron.txt
 
 Archivos agregados:
 - UPDATE.txt
