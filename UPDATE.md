@@ -30,6 +30,7 @@ Actualizado 7-zip
 Nuevos paquete NPM:
 - get-appx-manifest ^0.2.3
 - sqlite-electron ^3.9.12
+- @cloudflare/speedtest ^1.17.0
   
 
 ----------
