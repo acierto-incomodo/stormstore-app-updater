@@ -80,7 +80,7 @@
     ]
   },
   "devDependencies": {
-    "electron": "^45.6.2",
+    "electron": "^45.7.0",
     "electron-builder": "^26.18.0"
   },
   "dependencies": {
@@ -101,7 +101,7 @@
     "regedit": "^5.1.4",
     "sqlite-electron": "^3.9.12",
     "steam-path": "^1.0.2",
-    "systeminformation": "^5.33.32"
+    "systeminformation": "^6.0.2"
   },
   "allowScripts": {
     "electron-winstaller@5.4.0": true,
