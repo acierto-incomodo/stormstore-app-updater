@@ -5,6 +5,7 @@
 
 
 ### Cambios
+- Al iniciar StormStore, la pantalla de carga solo se muestra si hay una actualización disponible; si no hay conexión o ya está actualizado, se omite.
 - La barra de progreso muestra una animación de carga mientras se descargan o sincronizan el catálogo (`apps.json`, `files.apps.json`) y las imágenes.
 - Al iniciar StormStore, se muestran automáticamente las notas de la versión actual publicadas en GitHub.
 - Al ejecutar StormStore con `--Novedades`, se abre la ventana de novedades aunque esa versión ya se haya marcado como vista.

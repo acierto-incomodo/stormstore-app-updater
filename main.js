@@ -112,6 +112,58 @@ let tray = null;
 let releaseNotesCheckInProgress = false;
 let releaseNotesShownThisSession = false;
 let currentReleaseNotes = null;
+let startupSplashWindow = null;
+let startupUpdateCheckPending = false;
+
+function showStartupUpdateSplash() {
+  if (!mainWindow || mainWindow.isDestroyed() || startupSplashWindow) return;
+
+  const splash = new BrowserWindow({
+    width: 440,
+    height: 260,
+    resizable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    frame: false,
+    transparent: true,
+    backgroundColor: "#00000000",
+    alwaysOnTop: true,
+    center: true,
+    show: false,
+    skipTaskbar: true,
+    icon: path.join(__dirname, "assets/app.ico"),
+    webPreferences: {
+      contextIsolation: true,
+    },
+  });
+  startupSplashWindow = splash;
+
+  const finish = () => {
+    if (!splash.isDestroyed()) splash.close();
+    if (startupSplashWindow === splash) startupSplashWindow = null;
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    if (!mainWindow.isVisible()) mainWindow.show();
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.focus();
+  };
+
+  splash.once("ready-to-show", () => {
+    if (!splash.isDestroyed()) {
+      splash.show();
+      setTimeout(finish, 650);
+    }
+  });
+  splash.on("closed", () => {
+    if (startupSplashWindow === splash) startupSplashWindow = null;
+  });
+  splash
+    .loadFile(path.join(__dirname, "renderer/splash.html"))
+    .catch((err) => {
+      console.error("No se pudo cargar la pantalla de inicio:", err);
+      finish();
+    });
+}
 
 function updateRemoteSyncProgress() {
   if (mainWindow && !mainWindow.isDestroyed()) {
@@ -503,7 +555,6 @@ protocol.registerSchemesAsPrivileged([
 // =====================================
 autoUpdater.autoDownload = loadSettings().auto_updates;
 autoUpdater.allowDowngrade = true;
-autoUpdater.checkForUpdates();
 
 autoUpdater.on("checking-for-update", () => {
   if (mainWindow) {
@@ -512,16 +563,19 @@ autoUpdater.on("checking-for-update", () => {
 });
 
 autoUpdater.on("update-available", (info) => {
+  const isStartupUpdate = startupUpdateCheckPending;
+  startupUpdateCheckPending = false;
   updateInfo = info;
+  if (isStartupUpdate) showStartupUpdateSplash();
   if (mainWindow) {
     mainWindow.setProgressBar(-1);
-    if (!mainWindow.isVisible()) {
+    if (!isStartupUpdate && !mainWindow.isVisible()) {
       mainWindow.show();
     }
-    if (mainWindow.isMinimized()) {
+    if (!isStartupUpdate && mainWindow.isMinimized()) {
       mainWindow.restore();
     }
-    mainWindow.focus();
+    if (!isStartupUpdate) mainWindow.focus();
     // Forzar la redirección a la página de actualizaciones
     mainWindow.loadFile(path.join(__dirname, "renderer/updates.html"));
     // Una vez que la página se carga, le enviamos la información de la actualización
@@ -533,6 +587,7 @@ autoUpdater.on("update-available", (info) => {
 });
 
 autoUpdater.on("update-not-available", () => {
+  startupUpdateCheckPending = false;
   if (mainWindow) {
     mainWindow.setProgressBar(-1);
     mainWindow.webContents.send("update-not-available");
@@ -558,6 +613,7 @@ autoUpdater.on("update-downloaded", () => {
 
 autoUpdater.on("error", (err) => {
   console.error("Error en autoUpdater:", err);
+  startupUpdateCheckPending = false;
   if (mainWindow) {
     mainWindow.setProgressBar(1, { mode: "error" });
     mainWindow.flashFrame(true);
@@ -659,7 +715,6 @@ function createWindow() {
   win.loadFile(path.join(__dirname, targetFile));
 
   const startMaximized = settings.start_maximized !== false;
-
   win.once("ready-to-show", () => {
     if (startInBigPicture) {
       win.setFullScreen(true);
@@ -2514,6 +2569,11 @@ if (!gotLock) {
 
     applySettings(loadSettings());
     createWindow();
+    startupUpdateCheckPending = true;
+    autoUpdater.checkForUpdates().catch((err) => {
+      console.error("Error comprobando actualizaciones al iniciar:", err);
+      startupUpdateCheckPending = false;
+    });
     const url = process.argv.find((arg) => arg.startsWith("stormstore://"));
     if (url) handleProtocolUrl(url);
   });
