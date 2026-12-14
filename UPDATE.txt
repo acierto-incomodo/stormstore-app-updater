@@ -15,3 +15,4 @@ Archivos cambiados:
 Archivos agregados:
 - UPDATE.txt
 - package-compilers
+- render\splash.html
