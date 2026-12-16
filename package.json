@@ -44,9 +44,7 @@
       "differentialPackage": true
     },
     "extraResources": [
-      "assets/extraFiles/7za.exe",
-      "assets/extraFiles/7za.dll",
-      "assets/extraFiles/7zxa.dll"
+      "assets/**/*"
     ],
     "files": [
       "package.json",

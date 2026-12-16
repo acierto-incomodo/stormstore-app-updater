@@ -4,8 +4,8 @@
 ## Registro de cambios
 
 
-### Cambios
-- El splash aparece antes que la ventana principal, comprueba actualizaciones y muestra el progreso de descarga y actualización.
+### Nuevo
+- Nuevo contenido en la carpeta extraFiles para nuevas funciones futuras.
 
 
 ----------
