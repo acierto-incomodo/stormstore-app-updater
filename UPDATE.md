@@ -6,6 +6,11 @@
 
 ### Cambios
 - Pequeño ajuste visual en el Splash Screen.
+- Se muestra la versión actual de StormStore centrada en la parte inferior del Splash Screen.
+
+### NPM
+Minor   Backwards-compatible features
+- electron  ^45.7.0  →  ^45.8.1
 
 
 ----------
