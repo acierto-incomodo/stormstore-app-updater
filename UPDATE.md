@@ -8,6 +8,7 @@
 - Pequeño ajuste visual en el Splash Screen.
 - Se muestra la versión actual de StormStore centrada en la parte inferior del Splash Screen.
 - Se añade un test de velocidad en Ajustes para medir descarga, subida y latencia mediante Cloudflare Speedtest.
+- Se puede evitar la comprobación automática de actualizaciones al iniciar ejecutando StormStore con el argumento `--SkipUpdate`. Las comprobaciones manuales siguen disponibles.
 
 ### NPM
 #### Paquetes cambiados:
