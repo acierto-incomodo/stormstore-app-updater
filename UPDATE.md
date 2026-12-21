@@ -1,14 +1,15 @@
-# StormStore v3.2.6
+# StormStore v3.2.7
 
 ## Registro de cambios
 
 ### Cambios:
-- Ahora las instalaciones/actualizaciones requieren administrador.
-- Agregada la exclusion de la carpeta %appdata%/StormGamesStudios.
 
 ### NPM:
-#### Nuevo:
+#### Eliminado:
 - undefender
+- adm-zip
+- auto-launch
+- unzipper
 
 
 ----------
@@ -19,4 +20,4 @@
 
   
 
-**Registro completo de cambios**: [https://github.com/acierto-incomodo/StormStore/compare/v3.2.5...v3.2.6](https://github.com/acierto-incomodo/StormStore/compare/v3.2.5...v3.2.6)
+**Registro completo de cambios**: [https://github.com/acierto-incomodo/StormStore/compare/v3.2.6...v3.2.7](https://github.com/acierto-incomodo/StormStore/compare/v3.2.6...v3.2.7)
