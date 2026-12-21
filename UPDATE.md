@@ -1,4 +1,4 @@
-# StormStore v3.2.5
+# StormStore v3.2.6
 
 ## Registro de cambios
 
@@ -19,4 +19,4 @@
 
   
 
-**Registro completo de cambios**: [https://github.com/acierto-incomodo/StormStore/compare/v3.2.4...v3.2.5](https://github.com/acierto-incomodo/StormStore/compare/v3.2.4...v3.2.5)
+**Registro completo de cambios**: [https://github.com/acierto-incomodo/StormStore/compare/v3.2.5...v3.2.6](https://github.com/acierto-incomodo/StormStore/compare/v3.2.5...v3.2.6)
