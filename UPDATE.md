@@ -1,10 +1,15 @@
 # StormStore v3.2.7
 
+
 ## Registro de cambios
 
+
 ### Cambios:
+- Solo debería de pedir administrador si no esta la ruta "%appdata%/StormGamesStudios" en la lista de exclusión de Windows Defender.
+
 
 ### NPM:
+
 #### Eliminado:
 - undefender
 - adm-zip
